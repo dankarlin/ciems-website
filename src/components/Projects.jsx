@@ -1,8 +1,13 @@
 import React from 'react';
 import { Container, Row, Col, Card, Button, Badge } from 'react-bootstrap';
 import { Element } from 'react-scroll';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const Projects = () => {
+  const [titleRef, titleInView] = useScrollAnimation(0.2);
+  const [projectsRef, projectsInView] = useScrollAnimation(0.1);
+  const [partnershipRef, partnershipInView] = useScrollAnimation(0.2);
+
   const projects = [
     {
       title: "Emergency Response Curricula Development",
@@ -95,21 +100,24 @@ const Projects = () => {
         <Container>
           <Row className="justify-content-center mb-5">
             <Col lg={8} className="text-center">
-              <h2 className="display-5 fw-bold text-primary mb-4">Our Projects</h2>
-              <p className="lead">
-                CIEMS leads innovative projects that advance emergency medical services through 
-                research, education, consultation, and technology development.
-              </p>
+              <div ref={titleRef} className={titleInView ? 'animate-fade-in-up' : ''}>
+                <h2 className="display-5 fw-bold text-primary mb-4">Our Projects</h2>
+                <p className="lead">
+                  CIEMS leads innovative projects that advance emergency medical services through 
+                  research, education, consultation, and technology development.
+                </p>
+              </div>
             </Col>
           </Row>
 
-          <Row className="g-4">
-            {projects.map((project, index) => (
-              <Col lg={6} key={index}>
-                <Card className="h-100 border-0 shadow-sm">
+          <div ref={projectsRef}>
+            <Row className="g-4">
+              {projects.map((project, index) => (
+                <Col lg={6} key={index}>
+                  <Card className={`h-100 border-0 shadow-sm interactive-card ${projectsInView ? `animate-fade-in-up animate-stagger-${(index % 6) + 1}` : ''}`}>
                   <Card.Body className="p-4">
                     <div className="d-flex justify-content-between align-items-start mb-3">
-                      <Badge bg={getStatusColor(project.status)} className="mb-2">
+                      <Badge bg={getStatusColor(project.status)} className="mb-2 badge-animated">
                         {project.status}
                       </Badge>
                     </div>
@@ -140,11 +148,13 @@ const Projects = () => {
                 </Card>
               </Col>
             ))}
-          </Row>
+            </Row>
+          </div>
 
           <Row className="justify-content-center mt-5">
             <Col lg={8} className="text-center">
-              <Card className="border-primary">
+              <div ref={partnershipRef} className={partnershipInView ? 'animate-fade-in-up' : ''}>
+                <Card className="border-primary interactive-card">
                 <Card.Body className="p-5">
                   <h3 className="h4 text-primary mb-4">Partnership Opportunities</h3>
                   <p className="mb-4">
@@ -170,8 +180,9 @@ const Projects = () => {
                   <Button variant="primary" size="lg" href="#contact">
                     Explore Partnership
                   </Button>
-                </Card.Body>
-              </Card>
+                  </Card.Body>
+                </Card>
+              </div>
             </Col>
           </Row>
         </Container>
